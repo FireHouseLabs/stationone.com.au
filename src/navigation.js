@@ -1,6 +1,6 @@
 import {
   getPermalink,
-  //getBlogPermalink,
+  getBlogPermalink,
   //getAsset
 } from './utils/permalinks';
 
@@ -40,6 +40,10 @@ export const headerData = {
       href: getPermalink('/pricing'),
     },
     {
+      text: 'Blog',
+      href: getBlogPermalink(),
+    },
+    {
       text: 'Contact',
       href: getPermalink('/#contact'),
     },
@@ -57,6 +61,7 @@ export const footerData = {
       links: [
         { text: 'About', href: getPermalink('/about'), bold: true },
         { text: 'Pricing', href: getPermalink('/pricing'), bold: true },
+        { text: 'Blog', href: getBlogPermalink(), bold: true },
         { text: 'Contact', href: getPermalink('/#contact'), bold: true },
       ],
     },

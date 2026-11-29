@@ -1,0 +1,42 @@
+---
+import { Icon } from 'astro-icon/components';
+import { findAuthor } from '~/utils/authors';
+
+export interface Props {
+  author?: string;
+}
+
+const author = findAuthor(Astro.props.author);
+---
+
+{
+  author && (
+    <aside class="mx-auto px-6 sm:px-6 max-w-3xl mt-10">
+      <div class="rounded-md border border-gray-200 dark:border-slate-700 p-6">
+        <p class="text-sm uppercase tracking-wide text-muted">About the author</p>
+        <p class="mt-1 text-xl font-bold font-heading">{author.name}</p>
+        <p class="text-muted">{author.role}</p>
+        <p class="mt-3">{author.bio}</p>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {author.linkedin && (
+            <a
+              class="inline-flex items-center gap-1 text-primary hover:underline"
+              href={author.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
+              LinkedIn
+            </a>
+          )}
+          {author.email && (
+            <a class="inline-flex items-center gap-1 text-primary hover:underline" href={`mailto:${author.email}`}>
+              <Icon name="tabler:mail" class="w-5 h-5" />
+              Contact {author.name.split(' ')[0]}
+            </a>
+          )}
+        </div>
+      </div>
+    </aside>
+  )
+}

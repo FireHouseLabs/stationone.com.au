@@ -65,6 +65,15 @@ export const adaptOpenGraphImages = async (
           };
         }
 
+        // Already a resolved path/URL (e.g. a post's `image.src`): getImage only accepts imported images.
+        if (typeof resolvedImage === 'string') {
+          return {
+            url: String(new URL(resolvedImage, astroSite)),
+            width: image?.width,
+            height: image?.height,
+          };
+        }
+
         const _image = await getImage({
           src: resolvedImage,
           alt: 'Placeholder alt',
