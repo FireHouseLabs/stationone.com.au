@@ -14,6 +14,13 @@ export const AUTHORS: Record<string, Author> = {
     linkedin: 'https://www.linkedin.com/in/kaieliason/',
     email: 'kai@firehouselabs.com.au',
   },
+  'Jeremy West': {
+    name: 'Jeremy West',
+    role: 'Co-founder & CTO, StationOne',
+    bio: 'Jeremy co-founded StationOne and leads its technology, building tools that keep emergency response equipment, inspections and follow-up actions visible and accountable.',
+    linkedin: 'https://www.linkedin.com/in/jeremygwest/',
+    email: 'jeremy@firehouselabs.com.au',
+  },
 };
 
 export const findAuthor = (name?: string): Author | undefined => (name ? AUTHORS[name] : undefined);
